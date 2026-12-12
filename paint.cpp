@@ -1,3 +1,4 @@
+//Muaaz Hassan BSCS26054
 #include "picture.h"
 #include "helper.h"
 #include <iostream>

@@ -1,3 +1,4 @@
+//Muaaz Hassan BSCS26054
 #ifndef PICTURE_H
 #define PICTURE_H
 
