@@ -31,8 +31,12 @@ void red(Picture& img) {
 }
 
 void tint(Picture& img, int tr, int tg, int tb, int percent) {
-    if (percent < 0) percent = 0;
-    if (percent > 100) percent = 100;
+    if (percent < 0) {
+        percent = 0;
+    }
+    if (percent > 100) {
+        percent = 100;
+    }
 
     int r = 0;
     while (r < img.H) {
@@ -42,12 +46,24 @@ void tint(Picture& img, int tr, int tg, int tb, int percent) {
             int v1 = (img.pic[r][c][1] * (100 - percent) + tg * percent) / 100;
             int v2 = (img.pic[r][c][2] * (100 - percent) + tb * percent) / 100;
 
-            if (v0 < 0) v0 = 0;
-            if (v0 > 255) v0 = 255;
-            if (v1 < 0) v1 = 0;
-            if (v1 > 255) v1 = 255;
-            if (v2 < 0) v2 = 0;
-            if (v2 > 255) v2 = 255;
+            if (v0 < 0) {
+                v0 = 0;
+            }
+            if (v0 > 255) {
+                v0 = 255;
+            }
+            if (v1 < 0) {
+                v1 = 0;
+            }
+            if (v1 > 255) {
+                v1 = 255;
+            }
+            if (v2 < 0) {
+                v2 = 0;
+            }
+            if (v2 > 255) {
+                v2 = 255;
+            }
 
             img.pic[r][c][0] = v0;
             img.pic[r][c][1] = v1;
