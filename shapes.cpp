@@ -3,9 +3,9 @@
 
 void plot_pixel(Picture& img, int col, int row, int red, int green, int blue) {
     if (col >= 0 && col < img.W && row >= 0 && row < img.H) {
-        img.pic[row][col][0] = (unsigned char)blue;
+        img.pic[row][col][0] = (unsigned char)red;
         img.pic[row][col][1] = (unsigned char)green;
-        img.pic[row][col][2] = (unsigned char)red;
+        img.pic[row][col][2] = (unsigned char)blue;
     }
 }
 

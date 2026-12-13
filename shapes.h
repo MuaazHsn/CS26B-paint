@@ -13,7 +13,7 @@ void triangle(Picture& img, int x1, int y1, int x2, int y2, int x3, int y3, int 
 
 void circle(Picture& img, int center_x, int center_y, int radius, int red, int green, int blue, bool fill);
 
-void arc(Picture& img, int center_x, int center_y, int radius, float start_deg, float end_deg, int red, int green, int blue);
+void arc(Picture& img, int center_x, int center_y, int radius, double start_deg, double end_deg, int red, int green, int blue);
 
 void shape(Picture& img, int x_pts[], int y_pts[], int num_pts, int red, int green, int blue, bool fill);
 
