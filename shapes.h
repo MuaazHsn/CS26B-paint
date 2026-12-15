@@ -3,6 +3,8 @@
 
 #include "picture.h"
 
+int read_number();
+
 void plot_pixel(Picture& img, int col, int row, int red, int green, int blue);
 
 void line(Picture& img, int start_x, int start_y, int end_x, int end_y, int red, int green, int blue);
@@ -19,6 +21,6 @@ void shape(Picture& img, int x_pts[], int y_pts[], int num_pts, int red, int gre
 
 void text(Picture& img, int start_x, int start_y, const char str[], int scale, int red, int green, int blue);
 
-int read_number();
+void text(Picture& img, int x, int y, const char message[], int size, int r, int g, int b);
 
 #endif
