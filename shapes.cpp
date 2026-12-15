@@ -1,5 +1,7 @@
 #include "shapes.h"
+#include <iostream>
 #include <cmath>
+using namespace std;
 
 void plot_pixel(Picture& img, int col, int row, int red, int green, int blue) {
     if (col >= 0 && col < img.W && row >= 0 && row < img.H) {
@@ -205,5 +207,42 @@ void shape(Picture& img, int x_pts[], int y_pts[], int num_pts, int red, int gre
         }
         line(img, x_pts[idx], y_pts[idx], x_pts[next_idx], y_pts[next_idx], red, green, blue);
         idx++;
+    }
+}
+
+int read_number() {
+    char input[100];
+
+    while (true) {
+        cin.getline(input, 100);
+
+        // If a previous cin >> left a trailing '\n' in the buffer, read the actual line
+        if (input[0] == '\0') {
+            cin.getline(input, 100);
+        }
+
+        int i = 0;
+        int number = 0;
+        bool valid = true;
+
+        if (input[0] == '\0') {
+            valid = false;
+        }
+
+        while (input[i] != '\0') {
+            if (input[i] >= '0' && input[i] <= '9') {
+                number = number * 10 + (input[i] - '0');
+            } else {
+                valid = false;
+                break;
+            }
+            i++;
+        }
+
+        if (valid) {
+            return number;
+        }
+
+        cout << "Invalid input. Enter again: ";
     }
 }

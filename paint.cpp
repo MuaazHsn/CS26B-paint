@@ -9,7 +9,7 @@
 #include <cmath>
 using namespace std;
 
-Picture img; // Active canvas displayed in the raylib window
+Picture img;
 Picture backup_img;
 
 void clear_canvas(Picture& pic, int red_val, int green_val, int blue_val) {
@@ -76,10 +76,10 @@ int main() {
     int y_pts[50];
     int click_count = 0;
 
-    cout << "\n=== CS26B Paint (Phases 1-4) ===\n";
+    cout << "\n=== CS26B Paint ===\n";
     cout << "[File]    I: Load BMP | S: Save BMP | U: Reset to Backup\n";
-    cout << "[Filters] G: Grey | D: Red Filter | M: Tint (40% active color)\n";
-    cout << "[Shaping] H: Mirror H | V: Mirror V | X: Crop (2 clicks) | Z: Scale | W: Border | J: Frame\n";
+    cout << "[Filters] G: Grey | D: Red Filter | M: Tint \n";
+    cout << "[Shaping] H: Mirror H | V: Mirror V | X: Crop (2 clicks) | Z: Scale | N: Stretch | W: Border | J: Frame\n";
     cout << "[Tools]   B: Brush | L: Line | R: Rect | T: Triangle | O: Circle | A: Arc | P: Shape\n";
     cout << "[Colors]  1: Black | 2: Red | 3: Green | 4: Blue | 5: Yellow | 6: White (Eraser)\n";
     cout << "[Other]   F: Toggle Fill | Enter/E: Finish Shape | C: Clear | Q: Quit\n";
@@ -133,8 +133,10 @@ int main() {
         }
 
         if (is_key_pressed('M')) {
-            tint(img, cur_r, cur_g, cur_b, 40);
-            cout << "Applied 40% Tint with active color.\n";
+            cout << "Enter tint percentage (0-100): ";
+            int pct = read_number();
+            tint(img, cur_r, cur_g, cur_b, pct);
+            cout << "Applied " << pct << "% Tint with active color.\n";
         }
 
         // --- Phase 3: Shaping (shaping.h) ---
@@ -149,21 +151,33 @@ int main() {
         }
 
         if (is_key_pressed('Z')) {
-            int pct = 100;
             cout << "Enter scale percentage (e.g., 50 or 150): ";
-            cin >> pct;
+            int pct = read_number();
             scale(img, pct);
             cout << "Scaled to " << pct << "% (" << img.W << "x" << img.H << ")\n";
         }
 
+        if (is_key_pressed('N')) {
+            cout << "Enter new width (1-1000): ";
+            int new_w = read_number();
+            cout << "Enter new height (1-1000): ";
+            int new_h = read_number();
+            stretch(img, new_w, new_h);
+            cout << "Stretched to " << img.W << "x" << img.H << "\n";
+        }
+
         if (is_key_pressed('W')) {
-            border(img, 10, cur_r, cur_g, cur_b);
-            cout << "Added 10px border.\n";
+            cout << "Enter border thickness in pixels: ";
+            int thick = read_number();
+            border(img, thick, cur_r, cur_g, cur_b);
+            cout << "Added " << thick << "px border.\n";
         }
 
         if (is_key_pressed('J')) {
-            frame(img, 15, cur_r, cur_g, cur_b);
-            cout << "Added 15px outer frame (" << img.W << "x" << img.H << ")\n";
+            cout << "Enter frame thickness in pixels: ";
+            int thick = read_number();
+            frame(img, thick, cur_r, cur_g, cur_b);
+            cout << "Added " << thick << "px outer frame (" << img.W << "x" << img.H << ")\n";
         }
 
         // --- Canvas Controls ---

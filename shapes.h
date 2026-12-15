@@ -17,4 +17,8 @@ void arc(Picture& img, int center_x, int center_y, int radius, double start_deg,
 
 void shape(Picture& img, int x_pts[], int y_pts[], int num_pts, int red, int green, int blue, bool fill);
 
+void text(Picture& img, int start_x, int start_y, const char str[], int scale, int red, int green, int blue);
+
+int read_number();
+
 #endif
