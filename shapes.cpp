@@ -58,7 +58,7 @@ void line(Picture& img, int start_x, int start_y, int end_x, int end_y, int red,
     }
 }
 
-void rectangle(Picture& img, int x1, int y1, int x2, int y2, int red, int green, int blue, bool fill) {
+void rectangle(Picture& img, int x1, int y1, int x2, int y2, int red, int green, int blue) {
     int left = x1;
     int right = x2;
     if (left > right) {
@@ -73,90 +73,34 @@ void rectangle(Picture& img, int x1, int y1, int x2, int y2, int red, int green,
         bottom = y1;
     }
 
-    if (fill) {
-        int row = top;
-        while (row <= bottom) {
-            int col = left;
-            while (col <= right) {
-                plot_pixel(img, col, row, red, green, blue);
-                col++;
-            }
-            row++;
-        }
-    } else {
-        line(img, left, top, right, top, red, green, blue);
-        line(img, right, top, right, bottom, red, green, blue);
-        line(img, right, bottom, left, bottom, red, green, blue);
-        line(img, left, bottom, left, top, red, green, blue);
-    }
+    line(img, left, top, right, top, red, green, blue);
+    line(img, right, top, right, bottom, red, green, blue);
+    line(img, right, bottom, left, bottom, red, green, blue);
+    line(img, left, bottom, left, top, red, green, blue);
 }
 
-void triangle(Picture& img, int x1, int y1, int x2, int y2, int x3, int y3, int red, int green, int blue, bool fill) {
-    if (fill) {
-        int dist_x = x3 - x2;
-        int dist_y = y3 - y2;
-
-        int steps = dist_x;
-        if (steps < 0) {
-            steps = -steps;
-        }
-
-        int abs_y = dist_y;
-        if (abs_y < 0) {
-            abs_y = -abs_y;
-        }
-        if (abs_y > steps) {
-            steps = abs_y;
-        }
-
-        if (steps > 0) {
-            int count = 0;
-            while (count <= steps) {
-                int edge_x = x2 + (dist_x * count) / steps;
-                int edge_y = y2 + (dist_y * count) / steps;
-                line(img, x1, y1, edge_x, edge_y, red, green, blue);
-                count++;
-            }
-        }
-    }
-
+void triangle(Picture& img, int x1, int y1, int x2, int y2, int x3, int y3, int red, int green, int blue) {
     line(img, x1, y1, x2, y2, red, green, blue);
     line(img, x2, y2, x3, y3, red, green, blue);
     line(img, x3, y3, x1, y1, red, green, blue);
 }
 
-void circle(Picture& img, int center_x, int center_y, int radius, int red, int green, int blue, bool fill) {
+void circle(Picture& img, int center_x, int center_y, int radius, int red, int green, int blue) {
     if (radius <= 0) {
         plot_pixel(img, center_x, center_y, red, green, blue);
         return;
     }
 
-    if (fill) {
-        int max_sq = radius * radius;
-        int dy = -radius;
-        while (dy <= radius) {
-            int dx = -radius;
-            while (dx <= radius) {
-                int dist_sq = dx * dx + dy * dy;
-                if (dist_sq <= max_sq) {
-                    plot_pixel(img, center_x + dx, center_y + dy, red, green, blue);
-                }
-                dx++;
-            }
-            dy++;
-        }
-    } else {
-        int steps = radius * 8;
-        double pi = 3.14159265;
-        int count = 0;
+    int steps = radius * 8;
+    double pi = 3.14159265;
+    int count = 0;
 
-        while (count <= steps) {
-            double angle = (2.0 * pi * count) / steps;
-            int px = center_x + (int)round(radius * cos(angle));
-            int py = center_y + (int)round(radius * sin(angle));
-            plot_pixel(img, px, py, red, green, blue);
-            count++;
-        }
+    while (count <= steps) {
+        double angle = (2.0 * pi * count) / steps;
+        int px = center_x + (int)round(radius * cos(angle));
+        int py = center_y + (int)round(radius * sin(angle));
+        plot_pixel(img, px, py, red, green, blue);
+        count++;
     }
 }
 
@@ -187,17 +131,9 @@ void arc(Picture& img, int center_x, int center_y, int radius, double start_deg,
     }
 }
 
-void shape(Picture& img, int x_pts[], int y_pts[], int num_pts, int red, int green, int blue, bool fill) {
+void shape(Picture& img, int x_pts[], int y_pts[], int num_pts, int red, int green, int blue) {
     if (num_pts < 3) {
         return;
-    }
-
-    if (fill) {
-        int idx = 1;
-        while (idx < num_pts - 1) {
-            triangle(img, x_pts[0], y_pts[0], x_pts[idx], y_pts[idx], x_pts[idx + 1], y_pts[idx + 1], red, green, blue, true);
-            idx++;
-        }
     }
 
     int idx = 0;

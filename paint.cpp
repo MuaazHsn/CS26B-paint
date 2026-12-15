@@ -69,7 +69,6 @@ int main() {
     // Tool IDs:
     // 0 = Brush, 1 = Line, 2 = Rectangle, 3 = Triangle, 4 = Circle, 5 = Arc, 6 = Shape, 7 = Crop, 8 = Text
     int tool = 0;
-    bool fill = false;
 
     // Click tracking for multi-click tools
     int x_pts[50];
@@ -82,13 +81,14 @@ int main() {
     int text_size = 5;
     bool text_started = false;
 
-    cout << "\n=== CS26B Paint ===\n";
-    cout << "[File]    I: Load BMP | S: Save BMP | U: Reset to Backup\n";
+    cout << "\n=== BSCS26054 - Muaaz Hassan ===\n";
+    cout << "\n===------CS26B Paint---------===\n";
+    cout << "[File]    I: Load BMP | S: Save BMP | U: Reset BMP\n";
     cout << "[Filters] G: Grey | D: Red Filter | M: Tint \n";
-    cout << "[Shaping] H: Mirror H | V: Mirror V | X: Crop (2 clicks) | Z: Scale | N: Stretch | W: Border | J: Frame\n";
+    cout << "[Shaping] H: Mirror Horizontal | V: Mirror Vertical | X: Crop | Z: Scale | N: Stretch | W: Border | J: Frame\n";
     cout << "[Tools]   B: Brush | L: Line | R: Rect | T: Triangle | O: Circle | A: Arc | P: Shape | 9: Text\n";
-    cout << "[Colors]  1: Black | 2: Red | 3: Green | 4: Blue | 5: Yellow | 6: White (Eraser)\n";
-    cout << "[Other]   F: Toggle Fill | Enter/E: Finish Shape | C: Clear | Q: Quit\n";
+    cout << "[Colors]  1: Black | 2: Red | 3: Green | 4: Blue | 5: Yellow | 6: White\n";
+    cout << "[Other]   Enter/E: Finish Shape | C: Clear | Q: Quit\n";
 
     while (display(img, 60)) {
         // --- Hotkeys disabled while actively typing text ---
@@ -196,15 +196,6 @@ int main() {
                 cout << "Canvas cleared.\n";
             }
 
-            if (is_key_pressed('F')) {
-                fill = !fill;
-                if (fill) {
-                    cout << "Fill mode: ON\n";
-                } else {
-                    cout << "Fill mode: OFF\n";
-                }
-            }
-
             // --- Phase 4, Crop & Text Tool Selection ---
             if (is_key_pressed('B')) { tool = 0; click_count = 0; cout << "Tool: Brush\n"; }
             if (is_key_pressed('L')) { tool = 1; click_count = 0; cout << "Tool: Line (2 clicks)\n"; }
@@ -233,7 +224,15 @@ int main() {
         // --- Tool 0: Freehand Brush ---
         if (tool == 0 && is_mouse_left_down()) {
             Position pos = get_mouse_pos();
-            rectangle(img, pos.x - 2, pos.y - 2, pos.x + 2, pos.y + 2, cur_r, cur_g, cur_b, true);
+            int dy = -2;
+            while (dy <= 2) {
+                int dx = -2;
+                while (dx <= 2) {
+                    plot_pixel(img, pos.x + dx, pos.y + dy, cur_r, cur_g, cur_b);
+                    dx++;
+                }
+                dy++;
+            }
         }
 
         // --- Tools 1–7: Multi-click Shape & Crop Tools ---
@@ -254,13 +253,13 @@ int main() {
 
             // 2: Rectangle
             if (tool == 2 && click_count == 2) {
-                rectangle(img, x_pts[0], y_pts[0], x_pts[1], y_pts[1], cur_r, cur_g, cur_b, fill);
+                rectangle(img, x_pts[0], y_pts[0], x_pts[1], y_pts[1], cur_r, cur_g, cur_b);
                 click_count = 0;
             }
 
             // 3: Triangle
             if (tool == 3 && click_count == 3) {
-                triangle(img, x_pts[0], y_pts[0], x_pts[1], y_pts[1], x_pts[2], y_pts[2], cur_r, cur_g, cur_b, fill);
+                triangle(img, x_pts[0], y_pts[0], x_pts[1], y_pts[1], x_pts[2], y_pts[2], cur_r, cur_g, cur_b);
                 click_count = 0;
             }
 
@@ -269,7 +268,7 @@ int main() {
                 int dx = x_pts[1] - x_pts[0];
                 int dy = y_pts[1] - y_pts[0];
                 int radius = (int)round(sqrt(dx * dx + dy * dy));
-                circle(img, x_pts[0], y_pts[0], radius, cur_r, cur_g, cur_b, fill);
+                circle(img, x_pts[0], y_pts[0], radius, cur_r, cur_g, cur_b);
                 click_count = 0;
             }
 
@@ -292,7 +291,7 @@ int main() {
 
         // 6: Multi-point Shape
         if (tool == 6 && click_count >= 3 && (is_key_pressed(13) || is_key_pressed('E'))) {
-            shape(img, x_pts, y_pts, click_count, cur_r, cur_g, cur_b, fill);
+            shape(img, x_pts, y_pts, click_count, cur_r, cur_g, cur_b);
             click_count = 0;
             cout << "Shape drawn!\n";
         }
